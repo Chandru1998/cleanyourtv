@@ -11,12 +11,14 @@ android {
         applicationId providers.gradleProperty('launcherApplicationId').getOrElse('com.gathin.tvhome')
         minSdk 26
         targetSdk 34
-        versionCode 11
+        versionCode 14
         versionName '3.2'
     }
 
     buildTypes {
         release {
+            // Termux's official Build Tools binaries are x86_64; skip zipalign on this ARM64 build.
+            zipAlignEnabled false
             // R8 strips and optimises the code (AndroidX included): smaller APK, faster start on a slow TV CPU.
             minifyEnabled true
             shrinkResources true

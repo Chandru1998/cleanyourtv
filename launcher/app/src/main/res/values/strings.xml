@@ -58,6 +58,10 @@
     <string name="wallpaper_none">None</string>
     <string name="wallpaper_applied">Wallpaper changed</string>
     <string name="wallpaper_theme_default">Theme default</string>
+    <string name="app_library_setting">App library: %1$s</string>
+    <string name="app_library_setting_hint">Browse installed apps and add or remove Home shortcuts. This does not uninstall apps.</string>
+    <string name="tile_menu_setting">Tile menu: %1$s</string>
+    <string name="tile_menu_setting_hint">Hold OK on an app tile for Move, Remove from Home (with App library), and App info.</string>
     <string name="animations_state">Animations: %1$s</string>
     <string name="advanced_effects">Advanced effects</string>
     <string name="advanced_effects_state">Advanced effects: %1$s</string>

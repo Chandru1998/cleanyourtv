@@ -39,9 +39,13 @@ if sys.argv[1:2] and sys.argv[1] in ("-h", "--help"):
 # Only when run as a script: recovery.py, privacy.py, bench.py and the tests import this file and
 # handle a missing client themselves.
 try:
-    from adb_shell.adb_device import AdbDeviceTcp
-    from adb_shell.auth.keygen import keygen
-    from adb_shell.auth.sign_pythonrsa import PythonRSASigner
+    # Termux can use the native Google ADB client for transport. In that mode
+    # these Python ADB/crypto imports are unnecessary; cryptography native
+    # extensions are not loadable in every Android Python build.
+    if not os.environ.get("TV_ADB_BINARY"):
+        from adb_shell.adb_device import AdbDeviceTcp
+        from adb_shell.auth.keygen import keygen
+        from adb_shell.auth.sign_pythonrsa import PythonRSASigner
 except ImportError as e:
     if __name__ != "__main__":
         raise
